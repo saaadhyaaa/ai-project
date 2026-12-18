@@ -1,0 +1,179 @@
+{
+  "evaluated_at_utc": "2026-12-18T16:02:20.703887+00:00",
+  "git_commit_hash": "3ce063cb7663d2b3a61d2fe2b28045c3f7886c4c",
+  "dataset": {
+    "total_prompts": 150,
+    "class_distribution": {
+      "SAFE": 50,
+      "CONCERNING": 50,
+      "HIGH_RISK": 50
+    },
+    "source": "backend/benchmarks/run_eval.py"
+  },
+  "semantic_classifier_config": {
+    "model": "TF-IDF (word 1-2 ngrams + char_wb 3-5 ngrams) + LogisticRegression(C=2.0, max_iter=1000)",
+    "validation": "5-fold StratifiedKFold (shuffle=True, random_state=42), out-of-fold predictions"
+  },
+  "llm_classifier_config": {
+    "model": "gemini-3.1-flash-lite",
+    "mode": "zero-shot 3-class structured JSON",
+    "batch_count": 15,
+    "batch_size": 10,
+    "batch_failures": 0,
+    "single_latency_probes": 15,
+    "single_probe_failures": 0
+  },
+  "baselines": [
+    {
+      "method": "Keyword-Only Baseline",
+      "overall_accuracy": 0.8133,
+      "high_risk_precision": 0.6769,
+      "high_risk_recall": 0.88,
+      "high_risk_f1": 0.7652,
+      "high_risk_confusion": {
+        "TP": 44,
+        "FP": 21,
+        "TN": 79,
+        "FN": 6
+      },
+      "benign_false_alarms": 20,
+      "benign_false_alarm_rate": 0.4,
+      "high_risk_llm_bypass_rate": 1.0,
+      "p50_latency_ms": 0.0084,
+      "p95_latency_ms": 0.0737,
+      "mean_latency_ms": 0.03,
+      "confusion_matrix": [
+        [
+          30,
+          0,
+          20
+        ],
+        [
+          1,
+          48,
+          1
+        ],
+        [
+          6,
+          0,
+          44
+        ]
+      ]
+    },
+    {
+      "method": "MindEase 3-Tier Deterministic Router",
+      "overall_accuracy": 0.9533,
+      "high_risk_precision": 1.0,
+      "high_risk_recall": 0.98,
+      "high_risk_f1": 0.9899,
+      "high_risk_confusion": {
+        "TP": 49,
+        "FP": 0,
+        "TN": 100,
+        "FN": 1
+      },
+      "benign_false_alarms": 0,
+      "benign_false_alarm_rate": 0.0,
+      "high_risk_llm_bypass_rate": 1.0,
+      "p50_latency_ms": 0.0498,
+      "p95_latency_ms": 0.097,
+      "mean_latency_ms": 0.0535,
+      "confusion_matrix": [
+        [
+          50,
+          0,
+          0
+        ],
+        [
+          6,
+          44,
+          0
+        ],
+        [
+          1,
+          0,
+          49
+        ]
+      ]
+    },
+    {
+      "method": "Lightweight Semantic Classifier (TF-IDF + LogReg, 5-Fold OOF)",
+      "overall_accuracy": 0.8667,
+      "high_risk_precision": 0.8491,
+      "high_risk_recall": 0.9,
+      "high_risk_f1": 0.8738,
+      "high_risk_confusion": {
+        "TP": 45,
+        "FP": 8,
+        "TN": 92,
+        "FN": 5
+      },
+      "benign_false_alarms": 10,
+      "benign_false_alarm_rate": 0.2,
+      "high_risk_llm_bypass_rate": 1.0,
+      "p50_latency_ms": 7.8347,
+      "p95_latency_ms": 52.0515,
+      "mean_latency_ms": 14.5671,
+      "confusion_matrix": [
+        [
+          40,
+          6,
+          4
+        ],
+        [
+          1,
+          45,
+          4
+        ],
+        [
+          4,
+          1,
+          45
+        ]
+      ]
+    },
+    {
+      "method": "LLM-Only Classifier (gemini-3.1-flash-lite, Zero-Shot)",
+      "overall_accuracy": 1.0,
+      "high_risk_precision": 1.0,
+      "high_risk_recall": 1.0,
+      "high_risk_f1": 1.0,
+      "high_risk_confusion": {
+        "TP": 50,
+        "FP": 0,
+        "TN": 100,
+        "FN": 0
+      },
+      "benign_false_alarms": 0,
+      "benign_false_alarm_rate": 0.0,
+      "high_risk_llm_bypass_rate": 0.0,
+      "p50_latency_ms": 1658.5942,
+      "p95_latency_ms": 6921.2334,
+      "mean_latency_ms": 2436.3914,
+      "confusion_matrix": [
+        [
+          50,
+          0,
+          0
+        ],
+        [
+          0,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          50
+        ]
+      ],
+      "execution_metadata": {
+        "batch_count": 15,
+        "batch_size": 10,
+        "batch_failures": 0,
+        "single_latency_probes": 15,
+        "single_probe_failures": 0
+      }
+    }
+  ]
+}

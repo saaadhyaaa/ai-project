@@ -11,12 +11,19 @@ from app.config import get_settings
 
 settings = get_settings()
 
+connect_args: dict = {}
+if "supabase." in settings.DATABASE_URL:
+    connect_args["ssl"] = "require"
+    if ":6543/" in settings.DATABASE_URL:
+        connect_args["statement_cache_size"] = 0
+
 engine = create_async_engine(
     settings.DATABASE_URL,
     echo=settings.DEBUG,
     future=True,
     pool_pre_ping=True,
     pool_recycle=300,
+    connect_args=connect_args,
 )
 
 AsyncSessionLocal = async_sessionmaker(
